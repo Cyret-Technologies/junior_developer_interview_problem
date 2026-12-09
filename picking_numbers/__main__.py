@@ -14,8 +14,17 @@ import sys
 #
 
 def pickingNumbers(a):
-    # Write your code here
-    pass
+    freq  =  {}
+    for i in a:
+        freq[i] = freq.get(i, 0) + 1
+    
+    max_count = 0
+
+    for i in freq:
+        cnt = freq[i] + freq.get(i + 1, 0)
+        if cnt > max_count:
+            max_count = cnt
+    return max_count
 
 
 if __name__ == '__main__':
