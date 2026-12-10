@@ -18,10 +18,7 @@ import sys
 from collections import Counter #to Count the numbers in list
 def pickingNumbers(a): # Count how many times each number appears.
         arr = Counter(a)
-        maxnum = 0 
-        for i in range(1, 100): #constrain loop
-            maxnum = max(maxnum, arr[i] + arr[i + 1])  #it will count how many times pair with difference `<= 1` will Appeare 
-        return maxnum  #max time pair appers return 
+        return max(arr[x] + arr[x + 1] for x in arr)#Check number that are in list
 pass
 
 
